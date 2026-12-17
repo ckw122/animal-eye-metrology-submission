@@ -1,0 +1,69 @@
+{
+  "sha256": "e2751406ae7a706ce0a33a477f12909db46228dd32d63e9314b26bb21a6e90c1",
+  "width": 640,
+  "height": 480,
+  "unit": "px",
+  "status": "not_measurable",
+  "status_scope": "experimental_candidates_not_independent_accuracy",
+  "detected_classes": [
+    "sheep"
+  ],
+  "animals": [
+    {
+      "id": "A",
+      "species": "sheep",
+      "detector_score": 0.949232,
+      "detection_box": [
+        235.0223388671875,
+        180.19253540039062,
+        384.35931396484375,
+        400.51324462890625
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          321.78494623655916,
+          196.247311827957
+        ]
+      },
+      "left": {
+        "reason": "unreliable_eye_mask",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    },
+    {
+      "id": "B",
+      "species": "sheep",
+      "detector_score": 0.940424,
+      "detection_box": [
+        386.8695983886719,
+        257.2109069824219,
+        478.4791564941406,
+        407.58551025390625
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "unreliable_eye_mask",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "unreliable_eye_mask",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    }
+  ],
+  "pairs": [
+    {
+      "a": "A",
+      "b": "B",
+      "candidate_right_eye_px": null
+    }
+  ]
+}

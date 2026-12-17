@@ -1,0 +1,72 @@
+{
+  "sha256": "ceae3f93b17268cf155a5733f7858fc59803ad17c7d7f06a0deed244bbb9556f",
+  "width": 640,
+  "height": 480,
+  "unit": "px",
+  "status": "partial",
+  "status_scope": "experimental_candidates_not_independent_accuracy",
+  "detected_classes": [
+    "horse"
+  ],
+  "animals": [
+    {
+      "id": "A",
+      "species": "horse",
+      "detector_score": 0.940804,
+      "detection_box": [
+        8.93634033203125,
+        79.32402038574219,
+        361.51446533203125,
+        449.61676025390625
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          302.6605504587156,
+          162.045871559633
+        ]
+      },
+      "left": {
+        "reason": "unreliable_eye_mask",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    },
+    {
+      "id": "B",
+      "species": "horse",
+      "detector_score": 0.939822,
+      "detection_box": [
+        384.6893615722656,
+        42.52203369140625,
+        602.8761596679688,
+        447.11346435546875
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          543.8636363636364,
+          122.28977272727273
+        ]
+      },
+      "left": {
+        "reason": "unreliable_eye_mask",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    }
+  ],
+  "pairs": [
+    {
+      "a": "A",
+      "b": "B",
+      "candidate_right_eye_px": 244.4575137818942
+    }
+  ]
+}

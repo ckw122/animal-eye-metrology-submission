@@ -1,0 +1,69 @@
+{
+  "image_id": 333772,
+  "split": "val2017",
+  "sha256": "45abc24e5d525f4da47cafca857b5db9b08e8b4ee7fe03bcd3d6b2683ebfbcc7",
+  "size": [500, 375],
+  "source": "AI-assisted visual reference. One independent reviewer read the original photograph before seeing this pipeline's predictions. These are not COCO labels or human-verified ground truth.",
+  "target": "Visible eye aperture including pupil, iris and reflections; exclude dark eyelid rim, skin and fur. null means the aperture cannot be delimited reliably.",
+  "convention": "Anatomical sides, assuming an unmirrored frontal view. Coordinates are original (x, y) pixel indices, origin at top left pixel centre. Rasterize with cv2.fillPoly, LINE_8, shift=0.",
+  "animals": [
+    {
+      "annotation_id": 273435,
+      "label": "A",
+      "description": "black and white cat at upper left; flash reflection",
+      "right": [
+        [154, 167],
+        [158, 167],
+        [161, 168],
+        [162, 169],
+        [162, 170],
+        [160, 171],
+        [156, 171],
+        [154, 169]
+      ],
+      "left": [
+        [178, 167],
+        [179, 166],
+        [180, 165],
+        [181, 164],
+        [184, 163],
+        [185, 163],
+        [185, 165],
+        [184, 166],
+        [183, 167],
+        [181, 168],
+        [179, 168]
+      ]
+    },
+    {
+      "annotation_id": 48212,
+      "label": "B",
+      "description": "black cat in front, lower right; flash reflection",
+      "right": [
+        [198, 294],
+        [200, 294],
+        [204, 296],
+        [206, 298],
+        [206, 300],
+        [204, 301],
+        [201, 301],
+        [199, 299],
+        [198, 297]
+      ],
+      "left": [
+        [224, 293],
+        [225, 291],
+        [227, 290],
+        [229, 289],
+        [231, 288],
+        [235, 288],
+        [234, 292],
+        [233, 294],
+        [231, 296],
+        [229, 297],
+        [227, 297],
+        [225, 296]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "image_id": 39769,
+  "split": "val2017",
+  "sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+  "size": [640, 480],
+  "source": "AI-assisted visual reference. One independent reviewer read the original photograph before seeing this pipeline's predictions. These are not COCO labels or human-verified ground truth.",
+  "target": "Visible eye aperture including pupil, iris and reflections; exclude dark eyelid rim, skin and fur. null means the aperture cannot be delimited reliably.",
+  "convention": "Anatomical sides, assuming an unmirrored frontal view. Coordinates are original (x, y) pixel indices, origin at top left pixel centre. Rasterize with cv2.fillPoly, LINE_8, shift=0.",
+  "animals": [
+    {
+      "annotation_id": 2190839,
+      "label": "A",
+      "description": "sleeping tabby at image left; eye apertures not reliably visible",
+      "right": null,
+      "left": null
+    },
+    {
+      "annotation_id": 2190842,
+      "label": "B",
+      "description": "sleeping tabby at image right; face turned away",
+      "right": null,
+      "left": null
+    }
+  ]
+}

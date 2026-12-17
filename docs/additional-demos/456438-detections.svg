@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 552" role="img" aria-labelledby="title desc">
+<title id="title">COCO 456438 detector output</title>
+<desc id="desc">One native model pass found a cat, a dog, and a bird. Box positions match the picture's coordinate system. No source image is embedded.</desc>
+<rect width="710" height="552" fill="#f5faf9"/>
+<g font-family="Arial, sans-serif">
+<text x="35" y="33" fill="#193441" font-weight="700" font-size="23">COCO #456438 · 3 animal classes in one frame</text>
+<text x="35" y="52" fill="#385363" font-size="12">One YOLOX inference. Detection boxes only; no source pixels embedded.</text>
+<rect x="35" y="64" width="640" height="419" fill="#ffffff" stroke="#bdcdd2"/>
+<rect x="149.89" y="72.70" width="121.69" height="80.71" rx="4" fill="#046c6b" fill-opacity=".07" stroke="#046c6b" stroke-width="2"/>
+<rect x="149.89" y="72.70" width="100" height="20" rx="4" fill="#046c6b"/>
+<text x="155.89" y="86.70" font-size="11" fill="#fff">A · Cat 0.87</text>
+<rect x="56.73" y="187.72" width="423.51" height="290.71" rx="4" fill="#aa481c" fill-opacity=".07" stroke="#aa481c" stroke-width="2"/>
+<rect x="56.73" y="187.72" width="100" height="20" rx="4" fill="#aa481c"/>
+<text x="62.73" y="201.72" font-size="11" fill="#fff">B · Dog 0.89</text>
+<rect x="542.39" y="258.84" width="105.71" height="79.69" rx="4" fill="#3e53a4" fill-opacity=".07" stroke="#3e53a4" stroke-width="2"/>
+<rect x="542.39" y="258.84" width="91" height="20" rx="4" fill="#3e53a4"/>
+<text x="548.39" y="272.84" font-size="11" fill="#fff">C · Bird 0.92</text>
+<text x="35" y="512" fill="#193441" font-size="14">Three body masks. Dog: 44.89 px candidate. No between-animal distance.</text>
+<text x="35" y="534" fill="#385363" font-size="11">Coordinates use the original 640 × 419 px frame. Scores are detector outputs. This is an exploratory result.</text>
+</g>
+</svg>

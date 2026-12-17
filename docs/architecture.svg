@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="title description">
+  <title id="title">動物眼距量測的系統架構</title>
+  <desc id="description">瀏覽器經 FastAPI 或由命令列直接送圖。YOLOX-S 找到每隻貓，RTMPose-m 只取左右眼，EfficientSAM 分割身體與眼區，再由兩個眼區中心算距離。開發時另用測試照片和參考標註比對，不參與量測。</desc>
+  <defs>
+    <style>
+      text{font-family:"Noto Sans CJK TC","Microsoft JhengHei",Arial,sans-serif;fill:#173a37}
+      .heading{font-size:23px;font-weight:700}.name{font-size:18px;font-weight:700}
+      .label{font-size:14px;font-weight:700;fill:#2b645c}.body{font-size:14px;fill:#46655f}
+      .arrow{fill:none;stroke:#58837c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#point)}
+    </style>
+    <marker id="point" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#58837c"/></marker>
+  </defs>
+  <rect width="1000" height="510" rx="20" fill="#f3f8f6"/>
+  <text x="25" y="42" class="heading">系統架構</text>
+  <text x="974" y="41" text-anchor="end" class="label">本機 CPU · ONNX Runtime</text>
+  <path d="M25 56H975" stroke="#c9dfda"/>
+  <rect x="25" y="75" width="465" height="69" rx="12" fill="#fff" stroke="#cbdfda"/>
+  <rect x="510" y="75" width="465" height="69" rx="12" fill="#fff" stroke="#cbdfda"/>
+  <text x="43" y="103" class="name">瀏覽器</text>
+  <text x="43" y="126" class="body">選擇照片或內建範例，由 FastAPI 接收</text>
+  <text x="528" y="103" class="name">命令列</text>
+  <text x="528" y="126" class="body">直接讀取照片，或依 CSV 一張一張處理</text>
+  <path d="M257 144V160H135 M742 144V160H135" fill="none" stroke="#58837c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M135 160V191" class="arrow"/>
+  <text x="154" y="182" class="label">共用量測流程</text>
+  <g>
+    <rect x="25" y="195" width="220" height="119" rx="12" fill="#e1f0eb" stroke="#b4d8cf"/>
+    <text class="label" x="42" y="222">1　定位每隻貓</text><text class="name" x="42" y="253">YOLOX-S</text>
+    <text class="body" x="42" y="281">每隻貓各有一個範圍</text>
+    <path d="M248 254H263" class="arrow"/>
+    <rect x="268" y="195" width="220" height="119" rx="12" fill="#e1f0eb" stroke="#b4d8cf"/>
+    <text class="label" x="285" y="222">2　找眼睛位置</text><text class="name" x="285" y="253">RTMPose-m</text>
+    <text class="body" x="285" y="281">只取左眼與右眼的位置</text>
+    <path d="M491 254H506" class="arrow"/>
+    <rect x="511" y="195" width="220" height="119" rx="12" fill="#e1f0eb" stroke="#b4d8cf"/>
+    <text class="label" x="528" y="222">3　分割</text><text class="name" x="528" y="253">EfficientSAM</text>
+    <text class="body" x="528" y="281">切出身體輪廓與各眼區</text>
+    <path d="M734 254H749" class="arrow"/>
+    <rect x="754" y="195" width="220" height="119" rx="12" fill="#e1f0eb" stroke="#b4d8cf"/>
+    <text class="label" x="771" y="222">4　量測</text><text class="name" x="771" y="253">眼區中心距離</text>
+    <text class="body" x="771" y="281">取像素平均位置，算直線距離</text>
+  </g>
+  <path d="M864 314V333" class="arrow"/>
+  <rect x="25" y="336" width="950" height="62" rx="12" fill="#153f3a"/>
+  <text x="44" y="362" class="name" style="fill:white">輸出結果</text>
+  <text x="44" y="382" class="body" style="fill:#d8eee8">網頁顯示分割疊圖（PNG）。CSV 列出距離（像素），JSON 另含遮罩和座標。</text>
+  <path d="M55 398V418" class="arrow" stroke-dasharray="4 4"/>
+  <rect x="25" y="421" width="950" height="67" rx="12" fill="#fffaf1" stroke="#c9a370" stroke-dasharray="6 4"/>
+  <text x="44" y="448" class="name">離線驗證（不影響量測）</text>
+  <text x="44" y="470" class="body">開發時另用測試照片，比對身體和眼區標註，檢查距離誤差與漏量筆數。</text>
+</svg>

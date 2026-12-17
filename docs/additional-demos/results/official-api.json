@@ -1,0 +1,87 @@
+[
+  {
+    "coco_id": 161762,
+    "http_status": 200,
+    "sha256": "faed705870ce992581e79906e8cdba7e2e0a02927e7a0ed8a797eefb39d90041",
+    "status": "not_measurable",
+    "width": 640,
+    "height": 427,
+    "animals": [],
+    "pairs": [],
+    "warnings": [
+      "fewer_than_two_cats"
+    ],
+    "csv": "sha256,measurement,from,to,x1,y1,x2,y2,distance_px,reason\r\n",
+    "verified_matches_cli": [
+      "report.json",
+      "measurements.csv",
+      "overlay.png"
+    ]
+  },
+  {
+    "coco_id": 245953,
+    "http_status": 200,
+    "sha256": "9e349c5a3f11ff5e9569a4f749a4eff3edfc210ba245ecfde964184006693236",
+    "status": "not_measurable",
+    "width": 497,
+    "height": 640,
+    "animals": [],
+    "pairs": [],
+    "warnings": [
+      "fewer_than_two_cats"
+    ],
+    "csv": "sha256,measurement,from,to,x1,y1,x2,y2,distance_px,reason\r\n",
+    "verified_matches_cli": [
+      "report.json",
+      "measurements.csv",
+      "overlay.png"
+    ]
+  },
+  {
+    "coco_id": 397639,
+    "http_status": 200,
+    "sha256": "e2751406ae7a706ce0a33a477f12909db46228dd32d63e9314b26bb21a6e90c1",
+    "status": "not_measurable",
+    "width": 640,
+    "height": 480,
+    "animals": [],
+    "pairs": [],
+    "warnings": [
+      "fewer_than_two_cats"
+    ],
+    "csv": "sha256,measurement,from,to,x1,y1,x2,y2,distance_px,reason\r\n",
+    "verified_matches_cli": [
+      "report.json",
+      "measurements.csv",
+      "overlay.png"
+    ]
+  },
+  {
+    "coco_id": 456438,
+    "http_status": 200,
+    "sha256": "0fbd3f9317f6d18ffc94e6e99628f560c8b0b2b490261078b68f04b59c8ab5de",
+    "status": "not_measurable",
+    "width": 640,
+    "height": 419,
+    "animals": [
+      {
+        "id": "A",
+        "body_mask": true,
+        "ipd_px": null,
+        "left_reason": "face_too_small",
+        "right_reason": "face_too_small"
+      }
+    ],
+    "pairs": [],
+    "warnings": [
+      "fewer_than_two_cats",
+      "incomplete_eye_pair"
+    ],
+    "csv": "sha256,measurement,from,to,x1,y1,x2,y2,distance_px,reason\r\n0fbd3f9317f6d18ffc94e6e99628f560c8b0b2b490261078b68f04b59c8ab5de,within,A.right,A.left,,,,,,face_too_small\r\n",
+    "verified_matches_cli": [
+      "report.json",
+      "measurements.csv",
+      "overlay.png"
+    ]
+  }
+]

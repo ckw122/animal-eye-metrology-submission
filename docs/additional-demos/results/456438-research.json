@@ -1,0 +1,107 @@
+{
+  "sha256": "0fbd3f9317f6d18ffc94e6e99628f560c8b0b2b490261078b68f04b59c8ab5de",
+  "width": 640,
+  "height": 419,
+  "unit": "px",
+  "status": "partial",
+  "status_scope": "experimental_candidates_not_independent_accuracy",
+  "detected_classes": [
+    "bird",
+    "cat",
+    "dog"
+  ],
+  "animals": [
+    {
+      "id": "A",
+      "species": "cat",
+      "detector_score": 0.874976,
+      "detection_box": [
+        114.89492797851562,
+        8.695240020751953,
+        236.58200073242188,
+        89.4068603515625
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "face_too_small",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "face_too_small",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    },
+    {
+      "id": "B",
+      "species": "dog",
+      "detector_score": 0.887294,
+      "detection_box": [
+        21.728118896484375,
+        123.72142028808594,
+        445.2418212890625,
+        414.4281005859375
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          213.41304347826087,
+          216.46376811594203
+        ]
+      },
+      "left": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          258.28155339805824,
+          217.7233009708738
+        ]
+      },
+      "candidate_inter_eye_px": 44.88618501761546
+    },
+    {
+      "id": "C",
+      "species": "bird",
+      "detector_score": 0.917564,
+      "detection_box": [
+        507.387939453125,
+        194.84146118164062,
+        613.100830078125,
+        274.5290222167969
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "unsupported_pose_species",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "unsupported_pose_species",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    }
+  ],
+  "pairs": [
+    {
+      "a": "A",
+      "b": "B",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "A",
+      "b": "C",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "B",
+      "b": "C",
+      "candidate_right_eye_px": null
+    }
+  ]
+}

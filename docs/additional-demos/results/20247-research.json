@@ -1,0 +1,75 @@
+{
+  "sha256": "92a0ab00f3a0b9f6de5162449a8b79167363897fb489c172eebc244bccef23cb",
+  "width": 640,
+  "height": 457,
+  "unit": "px",
+  "status": "partial",
+  "status_scope": "experimental_candidates_not_independent_accuracy",
+  "detected_classes": [
+    "bear"
+  ],
+  "animals": [
+    {
+      "id": "A",
+      "species": "bear",
+      "detector_score": 0.725536,
+      "detection_box": [
+        0.0,
+        19.166778564453125,
+        85.06095123291016,
+        258.3617858886719
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          32.74,
+          65.96
+        ]
+      },
+      "left": {
+        "reason": "unreliable_eye_mask",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    },
+    {
+      "id": "B",
+      "species": "bear",
+      "detector_score": 0.950782,
+      "detection_box": [
+        328.3731689453125,
+        179.40638732910156,
+        505.8203430175781,
+        436.69091796875
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          364.1014492753623,
+          262.6666666666667
+        ]
+      },
+      "left": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          392.4810126582278,
+          263.126582278481
+        ]
+      },
+      "candidate_inter_eye_px": 28.38328980530748
+    }
+  ],
+  "pairs": [
+    {
+      "a": "A",
+      "b": "B",
+      "candidate_right_eye_px": 385.3490920931041
+    }
+  ]
+}

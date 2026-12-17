@@ -1,0 +1,75 @@
+{
+  "image_id": 115378,
+  "split": "train2017",
+  "sha256": "cc75d70eded02ceef36ddfdc3f5ddb6dfa9966554956519e25a70448bd391d70",
+  "size": [640, 480],
+  "source": "AI-assisted visual reference. One independent reviewer read the original photograph before seeing this pipeline's predictions. These are not COCO labels or human-verified ground truth.",
+  "target": "Visible eye aperture including pupil, iris and reflections; exclude dark eyelid rim, skin and fur. null means the aperture cannot be delimited reliably.",
+  "convention": "Anatomical sides, assuming an unmirrored frontal view. Coordinates are original (x, y) pixel indices, origin at top left pixel centre. Rasterize with cv2.fillPoly, LINE_8, shift=0.",
+  "animals": [
+    {
+      "annotation_id": 51645,
+      "label": "A",
+      "description": "gray tabby in front, image left",
+      "right": [
+        [216, 114],
+        [221, 113],
+        [227, 113],
+        [232, 114],
+        [236, 117],
+        [238, 120],
+        [240, 125],
+        [237, 128],
+        [232, 130],
+        [227, 130],
+        [222, 128],
+        [218, 124],
+        [216, 120]
+      ],
+      "left": [
+        [279, 125],
+        [280, 120],
+        [282, 116],
+        [285, 112],
+        [290, 109],
+        [294, 107],
+        [299, 107],
+        [300, 110],
+        [299, 115],
+        [297, 120],
+        [294, 123],
+        [290, 125],
+        [285, 126]
+      ]
+    },
+    {
+      "annotation_id": 51790,
+      "label": "B",
+      "description": "tricolor behind, image right; lower contrast at the left eye",
+      "right": [
+        [410, 165],
+        [414, 164],
+        [418, 164],
+        [420, 165],
+        [422, 167],
+        [423, 170],
+        [421, 172],
+        [419, 173],
+        [415, 173],
+        [412, 171],
+        [411, 168]
+      ],
+      "left": [
+        [443, 172],
+        [444, 168],
+        [446, 166],
+        [449, 165],
+        [451, 165],
+        [451, 169],
+        [450, 172],
+        [447, 174],
+        [444, 174]
+      ]
+    }
+  ]
+}

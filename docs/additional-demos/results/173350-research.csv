@@ -1,0 +1,4 @@
+sha256,measurement,from,to,x1,y1,x2,y2,distance_px,reason
+19f67ccdac0ecc4e1d8cb3182bfdaa2f00abef7d20e684fb3d744ed64e086d4e,within,A.right,A.left,299.437768,305.879828,344.269058,319.053812,46.726849,
+19f67ccdac0ecc4e1d8cb3182bfdaa2f00abef7d20e684fb3d744ed64e086d4e,within,B.right,B.left,,,,,,weak_pose
+19f67ccdac0ecc4e1d8cb3182bfdaa2f00abef7d20e684fb3d744ed64e086d4e,right_pair,A.right,B.right,299.437768,305.879828,,,,weak_pose

@@ -1,0 +1,541 @@
+{
+  "val2017": {
+    "summary": {
+      "images": 3,
+      "annotated_bodies": 6,
+      "matched_bodies": 5,
+      "unmatched_detections": 0,
+      "matched_body_iou": 0.7822861787180166,
+      "matched_body_dice": 0.8707562985486769,
+      "visible_eyes": 8,
+      "evaluated_eyes": 5,
+      "accepted_invisible_eyes": 0,
+      "eye_iou": 0.8254293909238297,
+      "center_error_px": 0.7033693236143961,
+      "pose_center_error_px": 1.3690414767587786,
+      "available_distances": 6,
+      "evaluated_distances": 3,
+      "coverage": 0.5,
+      "unsupported_emitted_distances": 0,
+      "mae_px": 1.0464113435652418,
+      "pose_mae_px": 1.1280271294486113,
+      "rmse_px": 1.091469416501396,
+      "within": {
+        "available": 4,
+        "measured": 2,
+        "mae_px": 1.2649101004171435,
+        "pose_mae_px": 1.3894780188199363
+      },
+      "right_pair": {
+        "available": 2,
+        "measured": 1,
+        "mae_px": 0.6094138298614382,
+        "pose_mae_px": 0.6051253507059613
+      }
+    },
+    "cases": [
+      {
+        "case_id": "555705",
+        "status": "ok",
+        "detections": 2,
+        "unmatched_detections": 0,
+        "bodies": [
+          {
+            "annotation_id": 49839,
+            "label": "A",
+            "prediction": "A",
+            "iou": 0.8391266134730384,
+            "dice": 0.912527291297707
+          },
+          {
+            "annotation_id": 49029,
+            "label": "B",
+            "prediction": "B",
+            "iou": 0.7155264817150063,
+            "dice": 0.8341771337737636
+          }
+        ],
+        "eyes": [
+          {
+            "eye": "A.right",
+            "visible": true,
+            "accepted": true,
+            "iou": 0.8345864661654135,
+            "center_error_px": 1.0643776517376164,
+            "pose_error_px": 1.8917161403730576,
+            "reason": null
+          },
+          {
+            "eye": "A.left",
+            "visible": true,
+            "accepted": true,
+            "iou": 0.8591549295774648,
+            "center_error_px": 0.28743358171723754,
+            "pose_error_px": 0.2505722047415968,
+            "reason": null
+          },
+          {
+            "eye": "B.right",
+            "visible": true,
+            "accepted": true,
+            "iou": 0.8744769874476988,
+            "center_error_px": 0.49340580660545563,
+            "pose_error_px": 1.6565569557000042,
+            "reason": null
+          },
+          {
+            "eye": "B.left",
+            "visible": true,
+            "accepted": true,
+            "iou": 0.7589285714285714,
+            "center_error_px": 1.5419665532127727,
+            "pose_error_px": 0.9504126194056941,
+            "reason": null
+          }
+        ],
+        "measurements": [
+          {
+            "kind": "within",
+            "first": "A.right",
+            "second": "A.left",
+            "reference_px": 46.43856832894576,
+            "measured_px": 45.138048390192196,
+            "pose_px": 45.097824186086655,
+            "absolute_error_px": 1.3005199387535669,
+            "pose_absolute_error_px": 1.3407441428591085
+          },
+          {
+            "kind": "within",
+            "first": "B.right",
+            "second": "B.left",
+            "reference_px": 51.941047672462865,
+            "measured_px": 50.711747410382145,
+            "pose_px": 50.5028357776821,
+            "absolute_error_px": 1.22930026208072,
+            "pose_absolute_error_px": 1.438211894780764
+          },
+          {
+            "kind": "right_pair",
+            "first": "A.right",
+            "second": "B.right",
+            "reference_px": 112.3028899986211,
+            "measured_px": 111.69347616875966,
+            "pose_px": 111.69776464791514,
+            "absolute_error_px": 0.6094138298614382,
+            "pose_absolute_error_px": 0.6051253507059613
+          }
+        ],
+        "emitted": 3
+      },
+      {
+        "case_id": "333772",
+        "status": "not_measurable",
+        "detections": 1,
+        "unmatched_detections": 0,
+        "bodies": [
+          {
+            "annotation_id": 273435,
+            "label": "A",
+            "prediction": null,
+            "iou": null,
+            "dice": null
+          },
+          {
+            "annotation_id": 48212,
+            "label": "B",
+            "prediction": "A",
+            "iou": 0.5470672880737097,
+            "dice": 0.7072314078269681
+          }
+        ],
+        "eyes": [
+          {
+            "eye": "A.right",
+            "visible": true,
+            "accepted": false,
+            "iou": null,
+            "center_error_px": null,
+            "pose_error_px": null,
+            "reason": "instance_not_matched"
+          },
+          {
+            "eye": "A.left",
+            "visible": true,
+            "accepted": false,
+            "iou": null,
+            "center_error_px": null,
+            "pose_error_px": null,
+            "reason": "instance_not_matched"
+          },
+          {
+            "eye": "B.right",
+            "visible": true,
+            "accepted": false,
+            "iou": null,
+            "center_error_px": null,
+            "pose_error_px": null,
+            "reason": "unreliable_eye_mask"
+          },
+          {
+            "eye": "B.left",
+            "visible": true,
+            "accepted": true,
+            "iou": 0.8,
+            "center_error_px": 0.12966302479889819,
+            "pose_error_px": 2.0959494635735405,
+            "reason": null
+          }
+        ],
+        "measurements": [
+          {
+            "kind": "within",
+            "first": "A.right",
+            "second": "A.left",
+            "reference_px": 24.263533529343995,
+            "measured_px": null,
+            "pose_px": null,
+            "absolute_error_px": null,
+            "pose_absolute_error_px": null
+          },
+          {
+            "kind": "within",
+            "first": "B.right",
+            "second": "B.left",
+            "reference_px": 28.182642310279633,
+            "measured_px": null,
+            "pose_px": null,
+            "absolute_error_px": null,
+            "pose_absolute_error_px": null
+          },
+          {
+            "kind": "right_pair",
+            "first": "A.right",
+            "second": "B.right",
+            "reference_px": 135.93311187951812,
+            "measured_px": null,
+            "pose_px": null,
+            "absolute_error_px": null,
+            "pose_absolute_error_px": null
+          }
+        ],
+        "emitted": 0
+      },
+      {
+        "case_id": "39769",
+        "status": "not_measurable",
+        "detections": 2,
+        "unmatched_detections": 0,
+        "bodies": [
+          {
+            "annotation_id": 2190839,
+            "label": "A",
+            "prediction": "A",
+            "iou": 0.8837729845721263,
+            "dice": 0.9383009437019434
+          },
+          {
+            "annotation_id": 2190842,
+            "label": "B",
+            "prediction": "B",
+            "iou": 0.9259375257562021,
+            "dice": 0.9615447161430026
+          }
+        ],
+        "eyes": [
+          {
+            "eye": "A.right",
+            "visible": false,
+            "accepted": false,
+            "iou": null,
+            "center_error_px": null,
+            "pose_error_px": null,
+            "reason": "face_too_small"
+          },
+          {
+            "eye": "A.left",
+            "visible": false,
+            "accepted": false,
+            "iou": null,
+            "center_error_px": null,
+            "pose_error_px": null,
+            "reason": "face_too_small"
+          },
+          {
+            "eye": "B.right",
+            "visible": false,
+            "accepted": false,
+            "iou": null,
+            "center_error_px": null,
+            "pose_error_px": null,
+            "reason": "weak_pose"
+          },
+          {
+            "eye": "B.left",
+            "visible": false,
+            "accepted": false,
+            "iou": null,
+            "center_error_px": null,
+            "pose_error_px": null,
+            "reason": "weak_pose"
+          }
+        ],
+        "measurements": [
+          {
+            "kind": "within",
+            "first": "A.right",
+            "second": "A.left",
+            "reference_px": null,
+            "measured_px": null,
+            "pose_px": null,
+            "absolute_error_px": null,
+            "pose_absolute_error_px": null
+          },
+          {
+            "kind": "within",
+            "first": "B.right",
+            "second": "B.left",
+            "reference_px": null,
+            "measured_px": null,
+            "pose_px": null,
+            "absolute_error_px": null,
+            "pose_absolute_error_px": null
+          },
+          {
+            "kind": "right_pair",
+            "first": "A.right",
+            "second": "B.right",
+            "reference_px": null,
+            "measured_px": null,
+            "pose_px": null,
+            "absolute_error_px": null,
+            "pose_absolute_error_px": null
+          }
+        ],
+        "emitted": 0
+      }
+    ]
+  },
+  "train2017": {
+    "summary": {
+      "images": 2,
+      "annotated_bodies": 4,
+      "matched_bodies": 3,
+      "unmatched_detections": 0,
+      "matched_body_iou": 0.7320690420126597,
+      "matched_body_dice": 0.842971144529201,
+      "visible_eyes": 8,
+      "evaluated_eyes": 5,
+      "accepted_invisible_eyes": 0,
+      "eye_iou": 0.7732510083667263,
+      "center_error_px": 0.4960172226539613,
+      "pose_center_error_px": 3.3323965698907863,
+      "available_distances": 6,
+      "evaluated_distances": 2,
+      "coverage": 0.3333333333333333,
+      "unsupported_emitted_distances": 0,
+      "mae_px": 0.49904632594948595,
+      "pose_mae_px": 1.3667045799044182,
+      "rmse_px": 0.6172725810258893,
+      "within": {
+        "available": 4,
+        "measured": 2,
+        "mae_px": 0.49904632594948595,
+        "pose_mae_px": 1.3667045799044182
+      },
+      "right_pair": {
+        "available": 2,
+        "measured": 0,
+        "mae_px": null,
+        "pose_mae_px": null
+      }
+    },
+    "cases": [
+      {
+        "case_id": "115378",
+        "status": "partial",
+        "detections": 1,
+        "unmatched_detections": 0,
+        "bodies": [
+          {
+            "annotation_id": 51645,
+            "label": "A",
+            "prediction": "A",
+            "iou": 0.7965392378012585,
+            "dice": 0.8867485007186638
+          },
+          {
+            "annotation_id": 51790,
+            "label": "B",
+            "prediction": null,
+            "iou": null,
+            "dice": null
+          }
+        ],
+        "eyes": [
+          {
+            "eye": "A.right",
+            "visible": true,
+            "accepted": true,
+            "iou": 0.8805194805194805,
+            "center_error_px": 0.28087619736988556,
+            "pose_error_px": 1.9618369837878413,
+            "reason": null
+          },
+          {
+            "eye": "A.left",
+            "visible": true,
+            "accepted": true,
+            "iou": 0.7922437673130194,
+            "center_error_px": 0.7049718798875303,
+            "pose_error_px": 3.5823972593463407,
+            "reason": null
+          },
+          {
+            "eye": "B.right",
+            "visible": true,
+            "accepted": false,
+            "iou": null,
+            "center_error_px": null,
+            "pose_error_px": null,
+            "reason": "instance_not_matched"
+          },
+          {
+            "eye": "B.left",
+            "visible": true,
+            "accepted": false,
+            "iou": null,
+            "center_error_px": null,
+            "pose_error_px": null,
+            "reason": "instance_not_matched"
+          }
+        ],
+        "measurements": [
+          {
+            "kind": "within",
+            "first": "A.right",
+            "second": "A.left",
+            "reference_px": 62.718361413749065,
+            "measured_px": 63.580695784977614,
+            "pose_px": 64.05436310943244,
+            "absolute_error_px": 0.862334371228549,
+            "pose_absolute_error_px": 1.336001695683379
+          },
+          {
+            "kind": "within",
+            "first": "B.right",
+            "second": "B.left",
+            "reference_px": 30.68896612235508,
+            "measured_px": null,
+            "pose_px": null,
+            "absolute_error_px": null,
+            "pose_absolute_error_px": null
+          },
+          {
+            "kind": "right_pair",
+            "first": "A.right",
+            "second": "B.right",
+            "reference_px": 194.91317204168448,
+            "measured_px": null,
+            "pose_px": null,
+            "absolute_error_px": null,
+            "pose_absolute_error_px": null
+          }
+        ],
+        "emitted": 1
+      },
+      {
+        "case_id": "186483",
+        "status": "partial",
+        "detections": 2,
+        "unmatched_detections": 0,
+        "bodies": [
+          {
+            "annotation_id": 48049,
+            "label": "A",
+            "prediction": "A",
+            "iou": 0.7754354762776586,
+            "dice": 0.8735158068412835
+          },
+          {
+            "annotation_id": 46920,
+            "label": "B",
+            "prediction": "B",
+            "iou": 0.624232411959062,
+            "dice": 0.7686491260276554
+          }
+        ],
+        "eyes": [
+          {
+            "eye": "A.right",
+            "visible": true,
+            "accepted": true,
+            "iou": 0.6075268817204301,
+            "center_error_px": 0.43098794212256847,
+            "pose_error_px": 4.325177741572436,
+            "reason": null
+          },
+          {
+            "eye": "A.left",
+            "visible": true,
+            "accepted": true,
+            "iou": 0.8333333333333334,
+            "center_error_px": 0.582537829124878,
+            "pose_error_px": 2.7691442079215665,
+            "reason": null
+          },
+          {
+            "eye": "B.right",
+            "visible": true,
+            "accepted": false,
+            "iou": null,
+            "center_error_px": null,
+            "pose_error_px": null,
+            "reason": "unreliable_eye_mask"
+          },
+          {
+            "eye": "B.left",
+            "visible": true,
+            "accepted": true,
+            "iou": 0.7526315789473684,
+            "center_error_px": 0.48071226476494433,
+            "pose_error_px": 4.0234266568257455,
+            "reason": null
+          }
+        ],
+        "measurements": [
+          {
+            "kind": "within",
+            "first": "A.right",
+            "second": "A.left",
+            "reference_px": 35.56410050127582,
+            "measured_px": 35.69985878194624,
+            "pose_px": 36.961507965401275,
+            "absolute_error_px": 0.13575828067042295,
+            "pose_absolute_error_px": 1.3974074641254575
+          },
+          {
+            "kind": "within",
+            "first": "B.right",
+            "second": "B.left",
+            "reference_px": 54.60848200527937,
+            "measured_px": null,
+            "pose_px": null,
+            "absolute_error_px": null,
+            "pose_absolute_error_px": null
+          },
+          {
+            "kind": "right_pair",
+            "first": "A.right",
+            "second": "B.right",
+            "reference_px": 199.58740998950833,
+            "measured_px": null,
+            "pose_px": null,
+            "absolute_error_px": null,
+            "pose_absolute_error_px": null
+          }
+        ],
+        "emitted": 1
+      }
+    ]
+  }
+}

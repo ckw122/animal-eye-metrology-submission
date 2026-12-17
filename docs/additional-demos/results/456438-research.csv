@@ -1,0 +1,7 @@
+sha256,measurement,from,to,x1,y1,x2,y2,distance_px,reason
+0fbd3f9317f6d18ffc94e6e99628f560c8b0b2b490261078b68f04b59c8ab5de,within,A.right,A.left,,,,,,face_too_small
+0fbd3f9317f6d18ffc94e6e99628f560c8b0b2b490261078b68f04b59c8ab5de,within,B.right,B.left,213.413043,216.463768,258.281553,217.723301,44.886185,
+0fbd3f9317f6d18ffc94e6e99628f560c8b0b2b490261078b68f04b59c8ab5de,within,C.right,C.left,,,,,,unsupported_pose_species
+0fbd3f9317f6d18ffc94e6e99628f560c8b0b2b490261078b68f04b59c8ab5de,right_pair,A.right,B.right,,,213.413043,216.463768,,face_too_small
+0fbd3f9317f6d18ffc94e6e99628f560c8b0b2b490261078b68f04b59c8ab5de,right_pair,A.right,C.right,,,,,,face_too_small;unsupported_pose_species
+0fbd3f9317f6d18ffc94e6e99628f560c8b0b2b490261078b68f04b59c8ab5de,right_pair,B.right,C.right,213.413043,216.463768,,,,unsupported_pose_species

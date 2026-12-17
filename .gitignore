@@ -1,0 +1,13 @@
+.env
+.venv/
+*.onnx
+models/
+results/
+.cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.zip
+.DS_Store
+samples/115378/image.jpg

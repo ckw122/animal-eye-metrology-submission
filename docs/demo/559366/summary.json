@@ -1,0 +1,78 @@
+{
+  "sha256": "e46f4d2829fbe2606c692d4b82d88fb3c4b0eef0d4c77a25d6d844e44027d7ce",
+  "width": 640,
+  "height": 480,
+  "unit": "px",
+  "status": "ok",
+  "status_scope": "experimental_candidates_not_independent_accuracy",
+  "detected_classes": [
+    "cat"
+  ],
+  "animals": [
+    {
+      "id": "A",
+      "species": "cat",
+      "detector_score": 0.893895,
+      "detection_box": [
+        206.85365295410156,
+        116.83279418945312,
+        373.35791015625,
+        363.1250915527344
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          315.0833333333333,
+          166.38095238095238
+        ]
+      },
+      "left": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          344.7307692307692,
+          164.97435897435898
+        ]
+      },
+      "candidate_inter_eye_px": 29.680784361334585
+    },
+    {
+      "id": "B",
+      "species": "cat",
+      "detector_score": 0.8781,
+      "detection_box": [
+        442.051513671875,
+        128.682861328125,
+        585.0888671875,
+        466.40692138671875
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          454.2258064516129,
+          180.80645161290323
+        ]
+      },
+      "left": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          476.14814814814815,
+          186.55555555555554
+        ]
+      },
+      "candidate_inter_eye_px": 22.66365508039397
+    }
+  ],
+  "pairs": [
+    {
+      "a": "A",
+      "b": "B",
+      "candidate_right_eye_px": 139.8882513063988
+    }
+  ]
+}

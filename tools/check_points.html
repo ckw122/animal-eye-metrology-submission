@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>眼距複測｜Animal Eye Metrology</title>
+<style>
+:root {color-scheme: light; font: 16px/1.55 "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; color:#143343; background:#f1f5f6}
+* {box-sizing:border-box}
+body {max-width:1220px; padding:clamp(14px,3vw,34px); margin:auto}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(22px,3vw,29px); letter-spacing:.03em}
+h2 {font-size:17px}
+p {font-size:14px; color:#44616c}
+header,.row {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:9px}
+main {margin-top:20px; display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:16px}
+section {min-width:0; background:white; border:1px solid #d8e3e7; border-radius:14px; padding:16px}
+button {font:inherit; font-size:14px; font-weight:600; background:#f3f7f9; color:#173747; border:1px solid #d4e0e5; padding:7px 12px; border-radius:8px; cursor:pointer}
+button.primary {background:#07655e; color:#fff; border-color:#07655e}
+button:hover:enabled {filter:brightness(.94)}
+button:disabled {opacity:.5; cursor:not-allowed}
+button:focus-visible,#viewport:focus-visible {outline:3px solid #f1ab40}
+#viewport {position:relative; margin:12px 0; overflow:auto; height:clamp(300px,55vh,650px); background:#14242d; border-radius:9px}
+#viewport.empty {display:grid; place-items:center}
+#viewport:not(.empty) {height:auto; max-height:clamp(250px,55vh,650px)}
+#empty {padding:22px; color:#dceae9; text-align:center}
+canvas {display:block; cursor:crosshair; image-rendering:pixelated; touch-action:pan-x pan-y}
+canvas[hidden],input[hidden] {display:none}
+#stage {font-weight:650; color:#07655e}
+#progress {font-size:14px; font-variant-numeric:tabular-nums}
+#status {overflow-wrap:anywhere; margin-top:8px}
+#status.error {color:#ad391e}
+table {border-collapse:collapse; width:100%; margin:12px 0 16px; font-size:14px; font-variant-numeric:tabular-nums}
+td,th {text-align:right; padding:8px 3px; border-bottom:1px solid #e1eaee}
+th {color:#51707d; font-size:13px}
+td:first-child,th:first-child {text-align:left}
+tr:last-child td {font-weight:650; border-color:#adc5ce}
+.controls {display:flex; flex-wrap:wrap; gap:7px}
+#meta {font:12px/1.5 ui-monospace,monospace; color:#45616f; overflow-wrap:anywhere}
+.note {border-top:1px solid #dce7eb; margin-top:14px; padding-top:12px}
+#next {background:#edf7f4; padding:8px 12px; border-radius:8px}
+#points {margin:10px 0; font-variant-numeric:tabular-nums}
+#mae {color:#07655e; font-weight:650; margin-bottom:10px}
+@media(max-width:880px) {main {grid-template-columns:100%} #viewport {height:clamp(180px,43vh,530px)}}
+@media(max-width:450px) {body {padding:12px} section{padding:12px} button{padding:8px 10px} header p{font-size:13px}}
+</style>
+<body>
+<header>
+  <div>
+    <h1>眼距複測</h1>
+    <p>先在原圖點選，再比對模型。不會上傳任何檔案。</p>
+  </div>
+  <input hidden type="file" id="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+  <button class="primary" id="open">選取原圖</button>
+</header>
+<main>
+  <section>
+    <div class="row">
+      <span id="meta">JPG / PNG</span>
+      <div class="controls">
+        <button disabled id="fit">符合寬度</button>
+        <button disabled id="minus" aria-label="縮小">−</button>
+        <button disabled id="plus" aria-label="放大">＋</button>
+      </div>
+    </div>
+    <div id="viewport" class="empty" tabindex="0">
+      <p id="empty">請載入兩隻動物的原始照片，不要使用已畫上量測線的圖。</p>
+      <canvas hidden id="canvas" aria-label="點擊照片中可見眼睛的中心"></canvas>
+    </div>
+    <div class="row" id="next">
+      <span id="stage" aria-live="polite">等候載入原圖</span><span id="progress">0 / 4</span>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="controls">
+        <button disabled id="undo">上一步</button>
+        <button disabled id="skip">看不清楚，略過</button>
+      </div>
+      <button disabled id="save">匯出標點 JSON</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <section>
+    <h2>標點順序</h2>
+    <p>依身體外框中心由左至右排為 A、B。每隻先點右眼、再點左眼，取眼睛可見區域的中心。左右以動物自身為準，正面且未鏡射時，右眼在畫面左側。</p>
+    <p id="points"></p>
+    <h2 class="note">距離 <small>／ 原圖 px</small></h2>
+    <table>
+      <thead><tr><th>量測</th><th>點選</th><th>模型</th><th>絕對差</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="mae"></p>
+    <input hidden type="file" id="json" accept=".json,application/json">
+    <button disabled class="primary" id="compare">載入模型輸出 JSON</button>
+    <p class="note">適用兩隻面向鏡頭、由左到右可明確排序的動物。若眼睛被遮住、閉上或左右不明，請略過，不要估位置。</p>
+    <p style="margin-top:8px">模型欄沿用原量測結果。「—」表示未量到，不列入平均。點選複測不納入正式評估。</p>
+  </section>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const canvas = el('canvas'), ctx = canvas.getContext('2d'), viewport = el('viewport');
+const labels = ['A 右眼','A 左眼','B 右眼','B 左眼'];
+const pairs = [['A 雙眼',0,1],['B 雙眼',2,3],['兩隻右眼',0,2]];
+let photo = null, digest = '', points = [], prediction = null, zoom = 1;
+let busy = false;
+function status(message = '', error = false) {
+  el('status').textContent = message;
+  el('status').classList.toggle('error', error);
+}
+function dist(points,i,j) {
+  const a = points[i], b = points[j];
+  return a && b ? Math.hypot(a[0]-b[0], a[1]-b[1]) : null;
+}
+function values(points) {
+  return pairs.map(([,i,j]) => dist(points,i,j));
+}
+function display(v) {
+  return v === null ? '—' : v.toFixed(2);
+}
+function draw() {
+  if (!photo) return;
+  ctx.drawImage(photo,0,0);
+  function path(pts,color,width) {
+    ctx.beginPath();
+    pts.forEach(([x,y]) => ctx.lineTo(x+.5, y+.5));
+    ctx.strokeStyle = color; ctx.lineWidth = width / zoom; ctx.stroke();
+  }
+  for (const [,i,j] of pairs) {
+    if (points[i] && points[j]) {
+      path([points[i],points[j]], '#14242d', 3);
+      path([points[i],points[j]], '#67f8d8', 1.5);
+    }
+  }
+  const predicted = prediction?.centres ?? [];
+  for (let i=0; i<4; i++) {
+    for (const [p,color,radius] of [[points[i],'#67f8d8',4],[predicted[i],'#ffcb55',7]]) {
+      if (!p) continue;
+      ctx.beginPath();
+      ctx.arc(p[0]+.5,p[1]+.5,radius/zoom,0,Math.PI*2);
+      ctx.lineWidth = 4/zoom; ctx.strokeStyle = '#14242d'; ctx.stroke();
+      ctx.lineWidth = 2/zoom; ctx.strokeStyle = color; ctx.stroke();
+    }
+  }
+}
+function refresh() {
+  const n = points.length, ready = !!photo && !busy;
+  el('open').disabled = busy;
+  el('stage').textContent = !photo ? '等候載入原圖' :
+      n === 4 ? '標點完成' : '請點選 ' + labels[n];
+  el('progress').textContent = n + ' / 4';
+  for (const id of ['fit','minus','plus']) el(id).disabled = !ready;
+  el('undo').disabled = !ready || !n;
+  el('skip').disabled = !ready || n >= 4;
+  el('save').disabled = el('compare').disabled = !ready || n !== 4;
+  el('points').textContent = points.map((p,i) => labels[i] + (p ? ' (' + p.join(', ') + ')' : ' 略過')).join(' · ');
+  const manual = values(points), model = prediction?.distances ?? [null, null, null], errors = [];
+  el('rows').replaceChildren();
+  pairs.forEach(([label],i) => {
+    const diff = manual[i] !== null && model[i] !== null ? Math.abs(manual[i] - model[i]) : null;
+    if (diff !== null) errors.push(diff);
+    const tr = el('rows').insertRow();
+    for (const v of [label,display(manual[i]),display(model[i]),display(diff)]) tr.insertCell().textContent = v;
+  });
+  el('mae').textContent = !prediction ? '' : errors.length ?
+      '平均絕對差 ' + display(errors.reduce((a,b)=>a+b,0)/errors.length) + ' px（' + errors.length + '/3）' :
+      '沒有可配對的量測值（0/3）';
+  draw();
+}
+function adjust(scale, center = true) {
+  const cx = (viewport.scrollLeft+viewport.clientWidth/2)/zoom;
+  const cy = (viewport.scrollTop+viewport.clientHeight/2)/zoom;
+  zoom = Math.min(scale,24,14000 / Math.max(canvas.width,canvas.height));
+  canvas.style.width = canvas.width * zoom + 'px';
+  canvas.style.height = canvas.height * zoom + 'px';
+  viewport.scrollLeft = center ? cx*zoom - viewport.clientWidth/2 : 0;
+  viewport.scrollTop = center ? cy*zoom - viewport.clientHeight/2 : 0;
+  draw();
+}
+function fit() {
+  adjust(viewport.clientWidth / canvas.width, false);
+  if (viewport.scrollWidth > viewport.clientWidth) adjust(viewport.clientWidth / canvas.width, false);
+}
+el('fit').onclick = fit;
+el('plus').onclick = () => adjust(zoom * 1.6);
+el('minus').onclick = () => adjust(Math.max(zoom / 1.6, viewport.clientWidth / canvas.width));
+el('open').onclick = () => el('image').click();
+el('compare').onclick = () => el('json').click();
+el('image').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file || busy) return;
+  if (!['image/jpeg','image/png'].includes(file.type) || file.size > 16*1024*1024)
+    return status('請選擇 16 MiB 以下的 JPG 或 PNG 原圖。',true);
+  const url = URL.createObjectURL(file);
+  busy = true; refresh();
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const w = img.naturalWidth, h = img.naturalHeight;
+    if (w*h > 16000000 || Math.max(w,h) > 8000) throw Error('影像過大。請選擇原始 COCO 照片。');
+    if (!window.crypto?.subtle) throw Error('請用 Chrome 或 Edge 直接開啟本機 HTML 檔，才能核對原圖雜湊。');
+    const hash = await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+    digest = Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+    canvas.width = w; canvas.height = h;
+    photo = img; points = []; prediction = null;
+    viewport.classList.remove('empty');
+    el('empty').hidden = true; canvas.hidden = false;
+    el('meta').textContent = w + ' × ' + h + ' px · ' + digest.slice(0,10);
+    status(); fit();
+  } catch (e) {
+    status(e.name === 'EncodingError' ? '無法開啟影像。' : e.message,true);
+  } finally {
+    URL.revokeObjectURL(url);
+    busy = false; refresh();
+  }
+};
+function mark(p) {
+  if (!photo || points.length >= 4 || busy) return;
+  if (p && points.length % 2 === 1 && points.at(-1)?.[0] >= p[0])
+    return status('請確認左右：若為正面未鏡射照片，動物左眼應在右眼的畫面右方。',true);
+  points.push(p); status(); refresh();
+}
+canvas.onclick = e => {
+  const r = canvas.getBoundingClientRect();
+  const x = Math.floor((e.clientX-r.left)*canvas.width/r.width);
+  const y = Math.floor((e.clientY-r.top)*canvas.height/r.height);
+  if (x>=0 && y>=0 && x<canvas.width && y<canvas.height) mark([x,y]);
+};
+el('skip').onclick = () => mark(null);
+el('undo').onclick = () => { points.pop(); prediction = null; status(); refresh(); };
+el('save').onclick = () => {
+  const ref = {
+    source: 'Independent manual centre clicks, not segmentation masks',
+    sha256: digest, width:canvas.width, height:canvas.height, unit:'px',
+    pixel_origin:'centre of top-left pixel = (0, 0)',
+    order:['A_right','A_left','B_right','B_left'],
+    points, distances_px:values(points)
+  };
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(ref,null,2)],{type:'application/json'}));
+  link.download = 'points-' + digest.slice(0,10) + '.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+function readPrediction(data) {
+  if (data?.sha256 !== digest || data.width !== canvas.width || data.height !== canvas.height || data.unit !== 'px')
+    throw Error('原圖雜湊、尺寸或單位不符。請選取同張原圖的推論結果。');
+  if (!Array.isArray(data.animals) || data.animals.length !== 2)
+    throw Error('結果不是兩隻動物，無法自動對應，已停止比對。');
+  const animals = ['A','B'].map(id => data.animals.find(a => a?.id === id));
+  if (animals.some(a => !a)) throw Error('模型結果未包含 A 和 B，無法比對。');
+  const pair = Array.isArray(data.pairs) && data.pairs.find(p =>
+    (p?.a === 'A' && p.b === 'B') || (p?.a === 'B' && p.b === 'A'));
+  const distances = [animals[0].ipd_px, animals[1].ipd_px, pair?.right_eye_px];
+  if (!distances.every(v => v === null || (Number.isFinite(v) && v >= 0)))
+    throw Error('模型距離欄位不完整或無效。請重新匯出 JSON。');
+  const centres = animals.flatMap(animal => ['right','left'].map(side => {
+    const p = animal[side]?.center;
+    if (p === null) return null;
+    if (!Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite) ||
+        p[0] < 0 || p[1] < 0 || p[0] >= canvas.width || p[1] >= canvas.height)
+      throw Error('模型缺少有效的 A／B 眼睛座標。');
+    return p;
+  }));
+  return {centres, distances};
+}
+el('json').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file || !photo || points.length !== 4 || busy) return;
+  busy = true; prediction = null; refresh();
+  try {
+    if (file.size > 16*1024*1024) throw Error('結果檔案超過 16 MiB。');
+    prediction = readPrediction(JSON.parse(await file.text()));
+    status('青色：手動點選。黃色：模型遮罩中心。請確認兩隻動物的順序相同。');
+  } catch (e) {
+    status(e instanceof SyntaxError ? '檔案不是有效的 JSON。' : e.message, true);
+  } finally {
+    busy = false; refresh();
+  }
+};
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+sha256,measurement,from,to,x1,y1,x2,y2,distance_px,reason
+ceae3f93b17268cf155a5733f7858fc59803ad17c7d7f06a0deed244bbb9556f,within,A.right,A.left,302.660550,162.045872,,,,unreliable_eye_mask
+ceae3f93b17268cf155a5733f7858fc59803ad17c7d7f06a0deed244bbb9556f,within,B.right,B.left,543.863636,122.289773,,,,unreliable_eye_mask
+ceae3f93b17268cf155a5733f7858fc59803ad17c7d7f06a0deed244bbb9556f,right_pair,A.right,B.right,302.660550,162.045872,543.863636,122.289773,244.457514,

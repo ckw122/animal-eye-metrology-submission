@@ -1,0 +1,26 @@
+name: CPU container smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and start local service
+        run: docker compose up -d --build
+      - name: Test checksums, sample route and three measured distances
+        run: python3 tools/smoke.py
+      - name: Show startup errors
+        if: failure()
+        run: docker compose logs --tail=70
+      - name: Remove container
+        if: always()
+        run: docker compose down

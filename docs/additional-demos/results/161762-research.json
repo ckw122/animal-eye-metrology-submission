@@ -1,0 +1,283 @@
+{
+  "sha256": "faed705870ce992581e79906e8cdba7e2e0a02927e7a0ed8a797eefb39d90041",
+  "width": 640,
+  "height": 427,
+  "unit": "px",
+  "status": "not_measurable",
+  "status_scope": "experimental_candidates_not_independent_accuracy",
+  "detected_classes": [
+    "bird",
+    "giraffe",
+    "zebra"
+  ],
+  "animals": [
+    {
+      "id": "A",
+      "species": "giraffe",
+      "detector_score": 0.895539,
+      "detection_box": [
+        184.95213317871094,
+        153.90603637695312,
+        237.1638641357422,
+        261.31304931640625
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "face_too_small",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "face_too_small",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    },
+    {
+      "id": "B",
+      "species": "bird",
+      "detector_score": 0.542214,
+      "detection_box": [
+        203.01356506347656,
+        312.2067565917969,
+        242.25210571289062,
+        350.0616760253906
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "unsupported_pose_species",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "unsupported_pose_species",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    },
+    {
+      "id": "C",
+      "species": "zebra",
+      "detector_score": 0.895024,
+      "detection_box": [
+        197.0233917236328,
+        254.42694091796875,
+        272.138916015625,
+        310.90802001953125
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "face_too_small",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "face_too_small",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    },
+    {
+      "id": "D",
+      "species": "bird",
+      "detector_score": 0.58718,
+      "detection_box": [
+        263.7584228515625,
+        303.3994445800781,
+        303.83905029296875,
+        346.89703369140625
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "unsupported_pose_species",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "unsupported_pose_species",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    },
+    {
+      "id": "E",
+      "species": "zebra",
+      "detector_score": 0.856789,
+      "detection_box": [
+        262.95782470703125,
+        245.51292419433594,
+        313.28912353515625,
+        302.1287841796875
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "weak_pose",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "weak_pose",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    },
+    {
+      "id": "F",
+      "species": "giraffe",
+      "detector_score": 0.921346,
+      "detection_box": [
+        295.0055236816406,
+        151.70440673828125,
+        370.3967590332031,
+        296.99908447265625
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "face_too_small",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "face_too_small",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    },
+    {
+      "id": "G",
+      "species": "bird",
+      "detector_score": 0.766732,
+      "detection_box": [
+        350.2356872558594,
+        298.1609191894531,
+        390.9894714355469,
+        329.8194885253906
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "unsupported_pose_species",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "unsupported_pose_species",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    }
+  ],
+  "pairs": [
+    {
+      "a": "A",
+      "b": "B",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "A",
+      "b": "C",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "A",
+      "b": "D",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "A",
+      "b": "E",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "A",
+      "b": "F",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "A",
+      "b": "G",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "B",
+      "b": "C",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "B",
+      "b": "D",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "B",
+      "b": "E",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "B",
+      "b": "F",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "B",
+      "b": "G",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "C",
+      "b": "D",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "C",
+      "b": "E",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "C",
+      "b": "F",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "C",
+      "b": "G",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "D",
+      "b": "E",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "D",
+      "b": "F",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "D",
+      "b": "G",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "E",
+      "b": "F",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "E",
+      "b": "G",
+      "candidate_right_eye_px": null
+    },
+    {
+      "a": "F",
+      "b": "G",
+      "candidate_right_eye_px": null
+    }
+  ]
+}

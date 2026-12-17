@@ -1,0 +1,6 @@
+case_id,image,split,scenario
+555705,555705/image.jpg,val2017,frontal_pair
+333772,333772/image.jpg,val2017,overlapping_bodies
+39769,39769/image.jpg,val2017,eyes_not_resolvable
+115378,115378/image.jpg,train2017,different_scales
+186483,186483/image.jpg,train2017,partial_body_occlusion

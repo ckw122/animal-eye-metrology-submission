@@ -1,0 +1,88 @@
+{
+  "image_id": 555705,
+  "split": "val2017",
+  "sha256": "33cbe32cfb91e75486c65ad18c5ae9e824127512a41a785e470fe418af1bca1b",
+  "size": [640, 371],
+  "source": "AI-assisted visual reference. One independent reviewer read the original photograph before seeing this pipeline's predictions. These are not COCO labels or human-verified ground truth.",
+  "target": "Visible eye aperture including pupil, iris and reflections; exclude dark eyelid rim, skin and fur. null means the aperture cannot be delimited reliably.",
+  "convention": "Anatomical sides, assuming an unmirrored frontal view. Coordinates are original (x, y) pixel indices, origin at top left pixel centre. Rasterize with cv2.fillPoly, LINE_8, shift=0.",
+  "animals": [
+    {
+      "annotation_id": 49839,
+      "label": "A",
+      "description": "orange cat at image left; eyes partially narrowed",
+      "right": [
+        [233, 136],
+        [235, 135],
+        [238, 135],
+        [241, 136],
+        [244, 137],
+        [246, 139],
+        [248, 142],
+        [250, 146],
+        [247, 146],
+        [244, 145],
+        [241, 144],
+        [238, 142],
+        [235, 139]
+      ],
+      "left": [
+        [280, 147],
+        [281, 144],
+        [283, 141],
+        [285, 139],
+        [288, 137],
+        [291, 136],
+        [294, 136],
+        [296, 137],
+        [295, 140],
+        [294, 142],
+        [291, 144],
+        [288, 146],
+        [286, 147],
+        [282, 148]
+      ]
+    },
+    {
+      "annotation_id": 49029,
+      "label": "B",
+      "description": "tabby cat at image right",
+      "right": [
+        [341, 105],
+        [343, 103],
+        [346, 103],
+        [350, 103],
+        [353, 104],
+        [356, 106],
+        [357, 109],
+        [357, 114],
+        [358, 118],
+        [355, 118],
+        [351, 117],
+        [348, 116],
+        [345, 114],
+        [343, 112],
+        [341, 109]
+      ],
+      "left": [
+        [391, 120],
+        [392, 115],
+        [393, 112],
+        [395, 109],
+        [398, 108],
+        [401, 107],
+        [405, 106],
+        [408, 107],
+        [411, 108],
+        [412, 109],
+        [411, 113],
+        [410, 116],
+        [408, 118],
+        [406, 120],
+        [402, 121],
+        [398, 121],
+        [394, 120]
+      ]
+    }
+  ]
+}

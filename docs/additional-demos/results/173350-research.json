@@ -1,0 +1,72 @@
+{
+  "sha256": "19f67ccdac0ecc4e1d8cb3182bfdaa2f00abef7d20e684fb3d744ed64e086d4e",
+  "width": 640,
+  "height": 480,
+  "unit": "px",
+  "status": "partial",
+  "status_scope": "experimental_candidates_not_independent_accuracy",
+  "detected_classes": [
+    "dog"
+  ],
+  "animals": [
+    {
+      "id": "A",
+      "species": "dog",
+      "detector_score": 0.925309,
+      "detection_box": [
+        248.31951904296875,
+        261.92547607421875,
+        452.75140380859375,
+        459.83935546875
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          299.43776824034336,
+          305.87982832618025
+        ]
+      },
+      "left": {
+        "reason": null,
+        "mask": true,
+        "center": [
+          344.2690582959641,
+          319.05381165919283
+        ]
+      },
+      "candidate_inter_eye_px": 46.72684886561144
+    },
+    {
+      "id": "B",
+      "species": "dog",
+      "detector_score": 0.93363,
+      "detection_box": [
+        266.5118408203125,
+        2.3350372314453125,
+        460.58349609375,
+        274.005126953125
+      ],
+      "body_mask": true,
+      "right": {
+        "reason": "weak_pose",
+        "mask": false,
+        "center": null
+      },
+      "left": {
+        "reason": "weak_pose",
+        "mask": false,
+        "center": null
+      },
+      "candidate_inter_eye_px": null
+    }
+  ],
+  "pairs": [
+    {
+      "a": "A",
+      "b": "B",
+      "candidate_right_eye_px": null
+    }
+  ]
+}

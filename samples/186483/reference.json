@@ -1,0 +1,85 @@
+{
+  "image_id": 186483,
+  "split": "train2017",
+  "sha256": "9c7f97cc5c883b6bfa55b928bbf2432718cbe173f2758ba5b52698251a2db6ff",
+  "size": [640, 478],
+  "source": "AI-assisted visual reference. One independent reviewer read the original photograph before seeing this pipeline's predictions. These are not COCO labels or human-verified ground truth.",
+  "target": "Visible eye aperture including pupil, iris and reflections; exclude dark eyelid rim, skin and fur. null means the aperture cannot be delimited reliably.",
+  "convention": "Anatomical sides, assuming an unmirrored frontal view. Coordinates are original (x, y) pixel indices, origin at top left pixel centre. Rasterize with cv2.fillPoly, LINE_8, shift=0.",
+  "animals": [
+    {
+      "annotation_id": 48049,
+      "label": "A",
+      "description": "smaller tabby at upper left; right eye partly overexposed",
+      "right": [
+        [278, 68],
+        [279, 65],
+        [281, 63],
+        [283, 62],
+        [286, 62],
+        [288, 63],
+        [289, 65],
+        [289, 69],
+        [288, 71],
+        [286, 73],
+        [282, 73],
+        [280, 72],
+        [279, 70]
+      ],
+      "left": [
+        [312, 66],
+        [313, 62],
+        [315, 59],
+        [318, 57],
+        [321, 57],
+        [324, 58],
+        [326, 60],
+        [326, 64],
+        [325, 66],
+        [322, 68],
+        [319, 69],
+        [315, 69],
+        [313, 68]
+      ]
+    },
+    {
+      "annotation_id": 46920,
+      "label": "B",
+      "description": "large tabby in front at image right; right eye partly overexposed",
+      "right": [
+        [466, 126],
+        [467, 123],
+        [469, 120],
+        [472, 118],
+        [475, 117],
+        [478, 117],
+        [481, 118],
+        [483, 120],
+        [483, 125],
+        [482, 129],
+        [480, 132],
+        [477, 134],
+        [471, 134],
+        [468, 132],
+        [466, 129]
+      ],
+      "left": [
+        [518, 115],
+        [519, 110],
+        [521, 107],
+        [524, 105],
+        [528, 104],
+        [532, 104],
+        [535, 105],
+        [537, 108],
+        [537, 114],
+        [535, 117],
+        [532, 120],
+        [528, 121],
+        [524, 121],
+        [520, 119],
+        [519, 118]
+      ]
+    }
+  ]
+}
